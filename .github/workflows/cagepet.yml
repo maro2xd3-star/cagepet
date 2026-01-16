@@ -1,0 +1,32 @@
+name: Build CagePet Jar
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Java
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+
+    - name: Compile Java
+      run: |
+        mkdir -p bin
+        javac -d bin src/me/marwan/cagepet/*.java
+
+    - name: Build Jar
+      run: |
+        jar cvf CagePet.jar -C bin .
+    
+    - name: Upload Jar
+      uses: actions/upload-artifact@v3
+      with:
+        name: CagePet
+        path: CagePet.jar
