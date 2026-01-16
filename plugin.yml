@@ -1,0 +1,10 @@
+name: CagePet
+version: 1.0
+main: me.marwan.cagepet.CagePet
+api-version: 1.21
+
+commands:
+  cage:
+    description: Cage Pet admin command
+    usage: /cage
+    permission: cage.admin
